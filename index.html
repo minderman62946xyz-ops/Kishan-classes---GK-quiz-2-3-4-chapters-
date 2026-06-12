@@ -1,0 +1,1416 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🏆 GK ULTIMATE CHAMPIONSHIP 2026 - KISHAN CLASSES</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti & Fireworks -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                        glassBorder: 'rgba(255, 255, 255, 0.1)',
+                        auroraPink: '#FF2A85',
+                        neonPurple: '#8A2BE2',
+                        electricBlue: '#00F0FF',
+                        royalGold: '#FFD700',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Anti-Cheating & Selection Blocks */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Animated Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(138, 43, 226, 0.15), transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.15), transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(255, 42, 133, 0.15), transparent 50%);
+            animation: breathe 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); filter: hue-rotate(0deg); }
+            100% { transform: scale(1.1); filter: hue-rotate(15deg); }
+        }
+
+        /* Apple-Level Liquid Glassmorphism */
+        .liquid-glass {
+            background: rgba(20, 20, 25, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            border-radius: 24px;
+        }
+
+        .glass-btn {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* Input Fields */
+        .premium-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .premium-input:focus {
+            border-color: #00F0FF;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            outline: none;
+        }
+
+        /* Option Cards - One Click Lock */
+        .option-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .option-card:hover:not(.locked) {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #00F0FF;
+            transform: scale(1.01);
+        }
+        
+        /* Locked States */
+        .option-card.locked {
+            cursor: not-allowed;
+            opacity: 0.6;
+            filter: grayscale(100%);
+        }
+        .option-card.locked.correct-select {
+            background: rgba(0, 255, 128, 0.15);
+            border-color: #00FF80;
+            opacity: 1;
+            filter: none;
+            box-shadow: 0 0 20px rgba(0, 255, 128, 0.3);
+        }
+        .option-card.locked.wrong-select {
+            background: rgba(255, 50, 50, 0.15);
+            border-color: #FF3232;
+            opacity: 1;
+            filter: none;
+            box-shadow: 0 0 20px rgba(255, 50, 50, 0.3);
+        }
+        .option-card.locked.correct-reveal {
+            border-color: #00FF80;
+            background: rgba(0, 255, 128, 0.05);
+            opacity: 1;
+            filter: none;
+        }
+
+        /* Animations */
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake { animation: wrongShake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .screen-active { animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes floatItem {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating { animation: floatItem 3s ease-in-out infinite; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
+
+        /* Lock Screen Overlay for Cheaters */
+        #anti-cheat-overlay {
+            backdrop-filter: blur(30px);
+            background: rgba(10, 0, 0, 0.95);
+        }
+
+        /* Dynamic Progress Bar */
+        #progress-fill {
+            background: linear-gradient(90deg, #FF2A85, #8A2BE2, #00F0FF);
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+        }
+        @keyframes gradientMove { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+        
+        /* Certificate Certificate */
+        #certificate-frame {
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h100v100H0z" fill="%230f1016"/><path d="M10 10h80v80H10z" fill="none" stroke="%23FFD700" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/></svg>');
+            background-size: cover;
+            position: relative;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" onpaste="return false;">
+
+    <div class="aurora-bg"></div>
+
+    <!-- Anti-Cheat Overlay -->
+    <div id="anti-cheat-overlay" class="hidden fixed inset-0 z-[999] flex flex-col items-center justify-center text-center p-6">
+        <i class="fa-solid fa-triangle-exclamation text-red-500 text-6xl mb-4 animate-pulse"></i>
+        <h1 class="text-3xl font-display font-bold text-white mb-2">WARNING: SUSPICIOUS ACTIVITY</h1>
+        <p class="text-gray-300 max-w-md mb-6">Tab switching, window minimizing, or attempting to copy content is strictly prohibited. Your actions have been recorded.</p>
+        <p class="text-red-400 font-bold mb-8">Warnings remaining: <span id="warning-count">2</span></p>
+        <button onclick="resumeFromWarning()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition-all">I Understand, Return to Quiz</button>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-40 bg-black/40 backdrop-blur-md border-b border-white/10 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-auroraPink to-neonPurple flex items-center justify-center font-display font-bold text-xl shadow-[0_0_15px_rgba(255,42,133,0.5)]">
+                K
+            </div>
+            <div>
+                <h1 class="text-sm md:text-lg font-display font-bold text-white tracking-widest uppercase">KISHAN CLASSES</h1>
+                <p class="text-[10px] text-[#00F0FF] uppercase tracking-widest">GK Ultimate Championship 2026</p>
+            </div>
+        </div>
+        <div id="live-stats" class="hidden md:flex items-center space-x-6 text-sm font-display">
+            <div class="flex items-center space-x-2 text-royalGold">
+                <i class="fa-solid fa-bolt"></i>
+                <span>XP: <span id="header-xp">0</span></span>
+            </div>
+            <div class="flex items-center space-x-2 text-[#00F0FF]">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Accuracy: <span id="header-accuracy">100%</span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-24 pb-12 px-4 md:px-8 min-h-screen flex flex-col items-center justify-center relative">
+
+        <!-- SCREEN 1: REGISTRATION -->
+        <div id="screen-register" class="liquid-glass w-full max-w-2xl p-8 md:p-12 screen-active relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 text-royalGold opacity-10 text-9xl transform rotate-12"><i class="fa-solid fa-trophy"></i></div>
+            
+            <div class="text-center mb-10 relative z-10">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#00F0FF] tracking-widest uppercase mb-4">
+                    National Level Competition
+                </div>
+                <h2 class="text-4xl md:text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-royalGold via-[#FFDF00] to-[#FFF8DC] mb-3">
+                    GK ULTIMATE CHAMPIONSHIP
+                </h2>
+                <p class="text-gray-400 text-sm">Learn • Play • Achieve • Celebrate</p>
+            </div>
+
+            <form id="form-register" class="space-y-5 relative z-10">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Student Name</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                        <input type="text" id="reg-name" required class="premium-input w-full rounded-xl py-3 pl-11 pr-4 text-sm" placeholder="Enter full name">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Class</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-graduation-cap absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="text" id="reg-class" required class="premium-input w-full rounded-xl py-3 pl-11 pr-4 text-sm" placeholder="e.g. 8">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Section</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-layer-group absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="text" id="reg-section" required class="premium-input w-full rounded-xl py-3 pl-11 pr-4 text-sm" placeholder="e.g. A">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">Roll Number</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-hashtag absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="number" id="reg-roll" required class="premium-input w-full rounded-xl py-3 pl-11 pr-4 text-sm" placeholder="Roll No.">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1.5">School Name</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-school absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="text" id="reg-school" required class="premium-input w-full rounded-xl py-3 pl-11 pr-4 text-sm" placeholder="School">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex items-start space-x-3">
+                    <i class="fa-solid fa-shield-halved text-red-400 mt-1"></i>
+                    <div class="text-xs text-gray-300">
+                        <strong class="text-red-400">STRICT ANTI-CHEAT ENABLED:</strong> This is a secure exam environment. Tab switching, right-clicking, or exiting full-screen will result in automatic submission. <strong class="text-[#00F0FF]">Answers lock permanently after one click.</strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-4 bg-gradient-to-r from-neonPurple to-electricBlue hover:opacity-90 text-white font-display font-bold py-4 rounded-xl shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all flex justify-center items-center space-x-2">
+                    <span>START CHAMPIONSHIP</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE QUIZ -->
+        <div id="screen-quiz" class="hidden w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+            
+            <!-- Confetti/Animations Canvas -->
+            <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+            <!-- Main Question Area -->
+            <div class="lg:col-span-8 flex flex-col space-y-6">
+                
+                <!-- Progress & Stats Bar -->
+                <div class="liquid-glass p-4 md:p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="w-full md:w-1/2">
+                        <div class="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+                            <span>Progress</span>
+                            <span id="progress-text" class="text-[#00F0FF]">1 / 25</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div id="progress-fill" class="h-full w-[4%] rounded-full transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center space-x-2">
+                            <i class="fa-solid fa-book-open text-auroraPink"></i>
+                            <span id="topic-badge" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Chapter 2: Mammals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Question Card -->
+                <div id="question-card" class="liquid-glass p-6 md:p-10 relative overflow-hidden transition-all duration-300">
+                    
+                    <!-- AI Teacher Controls -->
+                    <div class="absolute top-6 right-6 flex items-center space-x-2">
+                        <button onclick="aiSpeakQuestion()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-[#00F0FF] transition-all tooltip" title="Read Question">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                        <select id="ai-speed" class="bg-black/50 border border-white/10 rounded-lg text-xs text-gray-300 p-2 outline-none">
+                            <option value="0.8">0.8x</option>
+                            <option value="1.0" selected>1.0x</option>
+                            <option value="1.2">1.2x</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-8 pr-16">
+                        <div class="flex items-start space-x-4">
+                            <span id="q-num" class="text-3xl md:text-4xl font-display font-black text-transparent bg-clip-text bg-gradient-to-br from-royalGold to-yellow-600">Q1</span>
+                            <div>
+                                <h3 id="q-text-en" class="text-xl md:text-2xl font-semibold text-white leading-snug mb-2">Loading...</h3>
+                                <p id="q-text-hi" class="text-sm md:text-base text-gray-400 font-medium italic border-l-2 border-neonPurple pl-3 py-1">लोड हो रहा है...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div id="options-grid" class="grid grid-cols-1 gap-4 mb-8">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <!-- Post-Answer Feedback Banner (Hidden initially) -->
+                    <div id="feedback-banner" class="hidden rounded-xl p-5 border border-white/10 bg-black/40 backdrop-blur-sm animate-popIn">
+                        <div class="flex items-start space-x-4">
+                            <div id="feedback-icon" class="text-3xl mt-1"></div>
+                            <div>
+                                <h4 id="feedback-title" class="font-display font-bold text-lg mb-1"></h4>
+                                <div class="text-sm text-gray-300 mb-3" id="feedback-msg"></div>
+                                
+                                <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                                    <div class="flex items-center space-x-2 text-xs font-bold text-[#00F0FF] uppercase tracking-wider mb-1">
+                                        <i class="fa-solid fa-graduation-cap"></i> <span>Explanation / व्याख्या</span>
+                                    </div>
+                                    <p id="expl-en" class="text-sm text-white mb-1.5"></p>
+                                    <p id="expl-hi" class="text-xs text-gray-400 italic"></p>
+                                    <button onclick="aiSpeakExplanation()" class="mt-2 text-[10px] bg-[#00F0FF]/10 text-[#00F0FF] px-3 py-1 rounded-full hover:bg-[#00F0FF]/20 flex items-center space-x-1 transition-colors">
+                                        <i class="fa-solid fa-play"></i> <span>Listen to Explanation</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center">
+                    <button onclick="markReview()" class="glass-btn px-6 py-3 rounded-xl text-xs font-bold text-royalGold uppercase tracking-widest flex items-center space-x-2">
+                        <i class="fa-solid fa-star"></i> <span>Mark Review</span>
+                    </button>
+                    <button id="btn-next" onclick="nextQuestion()" class="bg-white text-black hover:bg-gray-200 px-8 py-3 rounded-xl text-sm font-bold uppercase tracking-widest flex items-center space-x-2 shadow-lg transition-all hidden">
+                        <span>Save & Next</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Side Panel: Palette & Gamification -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- Mastery Card -->
+                <div class="liquid-glass p-5">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Player Profile</h4>
+                        <span class="text-[10px] bg-auroraPink/20 text-auroraPink px-2 py-1 rounded font-bold" id="side-level">Level 1</span>
+                    </div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-electricBlue to-neonPurple flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                            👨‍🎓
+                        </div>
+                        <div>
+                            <p id="side-name" class="font-bold text-white text-lg">Student</p>
+                            <p class="text-xs text-gray-400"><i class="fa-solid fa-fire text-orange-500"></i> Streak Active</p>
+                        </div>
+                    </div>
+                    <!-- Badges -->
+                    <div class="flex space-x-2">
+                        <div id="badge-ch2" class="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-sm opacity-30 tooltip" title="Mammal Master (Chapter 2)"><i class="fa-solid fa-paw text-auroraPink"></i></div>
+                        <div id="badge-ch3" class="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-sm opacity-30 tooltip" title="Adaptation Ace (Chapter 3)"><i class="fa-solid fa-leaf text-[#00F0FF]"></i></div>
+                        <div id="badge-ch4" class="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-sm opacity-30 tooltip" title="Insect Guru (Chapter 4)"><i class="fa-solid fa-bug text-royalGold"></i></div>
+                    </div>
+                </div>
+
+                <!-- Question Palette -->
+                <div class="liquid-glass p-5">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Question Palette</h4>
+                        <span id="palette-count" class="text-xs text-gray-400">0/25 Locked</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-5 gap-2 mb-4" id="palette-grid">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-400">
+                        <div class="flex items-center space-x-1.5"><div class="w-2.5 h-2.5 rounded-full bg-[#00FF80]"></div><span>Correct</span></div>
+                        <div class="flex items-center space-x-1.5"><div class="w-2.5 h-2.5 rounded-full bg-[#FF3232]"></div><span>Wrong</span></div>
+                        <div class="flex items-center space-x-1.5"><div class="w-2.5 h-2.5 rounded-full bg-royalGold"></div><span>Review</span></div>
+                        <div class="flex items-center space-x-1.5"><div class="w-2.5 h-2.5 rounded-full bg-white/20"></div><span>Unanswered</span></div>
+                    </div>
+
+                    <button onclick="confirmSubmit()" class="w-full mt-6 bg-red-500/20 hover:bg-red-500/40 text-red-400 border border-red-500/30 font-bold py-3 rounded-xl transition-all text-xs uppercase tracking-widest flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-flag-checkered"></i> <span>Final Submit</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULT & CERTIFICATE -->
+        <div id="screen-result" class="hidden w-full max-w-5xl space-y-8 screen-active">
+            
+            <!-- Grand Celebration Header -->
+            <div class="liquid-glass p-8 md:p-12 text-center relative overflow-hidden border-royalGold/30">
+                <div class="absolute inset-0 bg-gradient-to-b from-royalGold/10 to-transparent"></div>
+                <i class="fa-solid fa-crown text-6xl text-royalGold mb-4 drop-shadow-[0_0_15px_rgba(255,215,0,0.8)]"></i>
+                <h1 class="text-4xl md:text-6xl font-display font-black text-white mb-2">CHAMPION!</h1>
+                <p class="text-lg text-gray-300 mb-6">You successfully conquered the GK Ultimate Championship.</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-black/50 rounded-2xl p-4 border border-white/5">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Final Score</p>
+                        <p id="res-score" class="text-3xl font-display font-bold text-white">--</p>
+                    </div>
+                    <div class="bg-black/50 rounded-2xl p-4 border border-white/5">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Accuracy</p>
+                        <p id="res-acc" class="text-3xl font-display font-bold text-[#00F0FF]">--</p>
+                    </div>
+                    <div class="bg-black/50 rounded-2xl p-4 border border-white/5">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Grade</p>
+                        <p id="res-grade" class="text-3xl font-display font-bold text-auroraPink">--</p>
+                    </div>
+                    <div class="bg-black/50 rounded-2xl p-4 border border-white/5">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Time Taken</p>
+                        <p id="res-time" class="text-xl font-display font-bold text-royalGold mt-1.5">--:--</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- AI Report Card -->
+                <div class="liquid-glass p-8">
+                    <div class="flex items-center space-x-3 border-b border-white/10 pb-4 mb-6">
+                        <i class="fa-solid fa-robot text-2xl text-neonPurple"></i>
+                        <h3 class="font-display font-bold text-xl uppercase tracking-widest">AI Report Card</h3>
+                    </div>
+                    <div id="ai-report-content" class="space-y-4">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Teacher Data Summary (Simulation) -->
+                <div class="liquid-glass p-8">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-database text-2xl text-[#00F0FF]"></i>
+                            <h3 class="font-display font-bold text-xl uppercase tracking-widest">Teacher Records</h3>
+                        </div>
+                        <span class="text-[10px] bg-[#00F0FF]/20 text-[#00F0FF] px-2 py-1 rounded font-bold">Auto-Saved</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Your result has been permanently securely logged to the institute database.</p>
+                    <div class="bg-black/50 rounded-xl p-4 border border-white/5 text-sm space-y-2">
+                        <div class="flex justify-between"><span class="text-gray-400">Name:</span> <span id="log-name" class="font-bold text-white"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Class/Sec:</span> <span id="log-class" class="font-bold text-white"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Roll No:</span> <span id="log-roll" class="font-bold text-white"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Correct:</span> <span id="log-correct" class="font-bold text-[#00FF80]"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Wrong:</span> <span id="log-wrong" class="font-bold text-red-500"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Certificate Generation -->
+            <div class="mt-12 text-center">
+                <button onclick="printCertificate()" class="bg-gradient-to-r from-royalGold to-yellow-600 text-black font-display font-bold px-8 py-4 rounded-full text-sm uppercase tracking-widest shadow-[0_0_30px_rgba(255,215,0,0.3)] hover:scale-105 transition-all">
+                    <i class="fa-solid fa-print mr-2"></i> Print Official Certificate
+                </button>
+            </div>
+
+            <!-- The Certificate Canvas (Rendered nicely for print) -->
+            <div class="overflow-x-auto w-full mt-12 pb-8">
+                <div id="certificate-frame" class="min-w-[800px] max-w-[1000px] mx-auto bg-white rounded-lg p-2 shadow-2xl relative">
+                    <!-- Inner Gold Border -->
+                    <div class="border-4 border-double border-yellow-600 p-10 h-full text-center relative bg-gradient-to-br from-[#111] via-[#1a1a2e] to-[#111]">
+                        <!-- Corner Ornaments -->
+                        <div class="absolute top-4 left-4 w-12 h-12 border-t-4 border-l-4 border-yellow-500"></div>
+                        <div class="absolute top-4 right-4 w-12 h-12 border-t-4 border-r-4 border-yellow-500"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 border-b-4 border-l-4 border-yellow-500"></div>
+                        <div class="absolute bottom-4 right-4 w-12 h-12 border-b-4 border-r-4 border-yellow-500"></div>
+                        
+                        <div class="mb-6">
+                            <i class="fa-solid fa-graduation-cap text-5xl text-yellow-500 mb-2"></i>
+                            <h2 class="font-display font-black text-4xl text-yellow-500 tracking-widest">KISHAN CLASSES</h2>
+                            <p class="text-[10px] text-white uppercase tracking-[0.3em]">Excellence in Education</p>
+                        </div>
+
+                        <div class="bg-yellow-500 text-black font-display font-bold uppercase tracking-[0.4em] py-2 w-3/4 mx-auto mb-8 text-xl">
+                            Certificate of Achievement
+                        </div>
+
+                        <p class="text-sm text-gray-400 uppercase tracking-widest mb-4">This is proudly presented to</p>
+                        <h1 id="cert-name" class="font-display font-black text-5xl text-white mb-4 border-b border-white/20 pb-4 inline-block px-12">STUDENT NAME</h1>
+                        
+                        <p class="text-sm text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                            For demonstrating exceptional knowledge, dedication, and successfully clearing the <br>
+                            <span class="font-bold text-yellow-500 text-lg">GK ULTIMATE CHAMPIONSHIP 2026</span><br>
+                            securing a grade of <strong id="cert-grade" class="text-xl">A+</strong> with an outstanding score of <strong id="cert-score">100/100</strong>.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-8 items-end mt-12 text-white">
+                            <div class="text-center">
+                                <div class="w-20 h-20 mx-auto bg-white p-2 rounded-lg mb-2 relative">
+                                    <!-- Fake QR -->
+                                    <div class="w-full h-full bg-black grid grid-cols-3 gap-0.5 p-0.5">
+                                        <div class="bg-white"></div><div class="bg-black"></div><div class="bg-white"></div>
+                                        <div class="bg-black"></div><div class="bg-white"></div><div class="bg-black"></div>
+                                        <div class="bg-white"></div><div class="bg-black"></div><div class="bg-white"></div>
+                                    </div>
+                                    <span class="absolute -bottom-5 left-0 w-full text-[8px] text-gray-500 font-mono" id="cert-id">ID: 000</span>
+                                </div>
+                                <p class="text-[10px] uppercase tracking-wider text-gray-500 mt-6 border-t border-white/20 pt-2 w-32 mx-auto">Scan to Verify</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-yellow-700 flex items-center justify-center border-4 border-[#111] shadow-[0_0_20px_rgba(255,215,0,0.5)]">
+                                    <div class="w-20 h-20 rounded-full border border-black/30 flex flex-col items-center justify-center text-black">
+                                        <i class="fa-solid fa-star text-lg mb-0.5"></i>
+                                        <span class="font-display font-black text-[10px] leading-tight text-center">TOP<br>TIER</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center flex flex-col items-center">
+                                <span class="font-display italic text-2xl text-yellow-500 mb-1">Kishan Sir</span>
+                                <p class="text-[10px] uppercase tracking-wider text-gray-500 border-t border-white/20 pt-2 w-40">Head Master, Kishan Classes<br><span id="cert-date">Date</span></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </main>
+
+    <!-- Custom Dialog Modal -->
+    <div id="custom-dialog" class="hidden fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="liquid-glass max-w-sm w-full p-6 text-center border border-royalGold/30">
+            <i class="fa-solid fa-gift text-4xl text-royalGold mb-4 animate-bounce"></i>
+            <h3 id="dialog-title" class="font-display font-bold text-xl text-white mb-2">Surprise Unlock!</h3>
+            <p id="dialog-msg" class="text-sm text-gray-300 mb-6">You earned a special badge.</p>
+            <button onclick="closeDialog()" class="bg-white text-black font-bold py-2 px-6 rounded-lg text-sm w-full">Awesome!</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * QUESTION DATABASE
+         * Extracted STRICTLY from Chapters 2, 3, and 4.
+         */
+        const quizData = [
+            // --- CHAPTER 2: MAMMALS (10 MCQs) ---
+            {
+                chapter: 2,
+                q_en: "Which group of mammals is distinguished by having large brains relative to their body size compared to other mammal groups?",
+                q_hi: "किस स्तनधारी समूह का मस्तिष्क उनके शरीर के आकार के हिसाब से अन्य स्तनधारियों की तुलना में बड़ा होता है?",
+                options_en: ["Rodents", "Primates", "Carnivores", "Cetaceans"],
+                options_hi: ["कृंतक (रोडेंट्स)", "प्राइमेट्स", "मांसाहारी", "सिटेशियन (जलीय)"],
+                correct: 1,
+                exp_en: "Primates (like lemurs, monkeys, apes, humans) have large brains leading to higher social complexity and problem-solving skills.",
+                exp_hi: "प्राइमेट्स (बंदर, वनमानुष, इंसान) का दिमाग बड़ा होता है जिससे वे बहुत बुद्धिमान होते हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "Lemurs, monkeys, apes, and humans are examples of which mammal group?",
+                q_hi: "लेमूर, बंदर, वनमानुष और इंसान किस स्तनधारी समूह के उदाहरण हैं?",
+                options_en: ["Artiodactyls", "Perissodactyls", "Primates", "Rodents"],
+                options_hi: ["सम-उंगली वाले", "विषम-उंगली वाले", "प्राइमेट्स", "कुतरने वाले"],
+                correct: 2,
+                exp_en: "These are all Primates, known for their large brains and advanced intelligence.",
+                exp_hi: "ये सभी प्राइमेट्स हैं, जो अपनी बुद्धिमानी और बड़े दिमाग के लिए जाने जाते हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "How many toes do Perissodactyls (like horses and rhinoceroses) typically have on each foot?",
+                q_hi: "पेरिसोडैक्टिल्स (जैसे घोड़े और गैंडे) के प्रत्येक पैर में आमतौर पर कितनी उंगलियां (खुर) होती हैं?",
+                options_en: ["Two or Four", "Either One or Three", "Exactly Five", "None"],
+                options_hi: ["दो या चार", "या तो एक या तीन", "पूरी पांच", "एक भी नहीं"],
+                correct: 1,
+                exp_en: "Perissodactyls are odd-toed ungulates. They have either one (horse) or three (rhino) toes on each foot.",
+                exp_hi: "ये विषम-उंगली वाले खुरदार जानवर हैं। इनके पैरों में 1 या 3 उंगलियां होती हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "Which group is characterized by a single pair of continuously growing incisors (front teeth)?",
+                q_hi: "किस समूह की पहचान उनके लगातार बढ़ने वाले सामने के दो दांतों (Incisors) से होती है?",
+                options_en: ["Rodents", "Carnivores", "Artiodactyls", "Cetaceans"],
+                options_hi: ["रोडेंट्स (कुतरने वाले)", "मांसाहारी", "आर्टियोडैक्टिल्स", "सिटेशियन"],
+                correct: 0,
+                exp_en: "Rodents (like rats, mice, porcupines) have growing front teeth and must gnaw on things to keep them worn down.",
+                exp_hi: "रोडेंट्स (जैसे चूहे) के दांत हमेशा बढ़ते रहते हैं, इसलिए उन्हें चीजें कुतरनी पड़ती हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "Camels, pigs, hippopotamuses, and cows belong to which group of even-toed ungulates?",
+                q_hi: "ऊंट, सूअर, दरियाई घोड़ा और गाय किस सम-उंगली वाले खुरदार समूह से संबंधित हैं?",
+                options_en: ["Perissodactyls", "Rodents", "Artiodactyls", "Primates"],
+                options_hi: ["पेरिसोडैक्टिल्स", "रोडेंट्स", "आर्टियोडैक्टिल्स", "प्राइमेट्स"],
+                correct: 2,
+                exp_en: "Artiodactyls have an even number of toes (two or four). This includes ruminants that chew cud.",
+                exp_hi: "आर्टियोडैक्टिल्स के पैरों में 2 या 4 उंगलियां होती हैं। इसमें जुगाली करने वाले जानवर शामिल हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "Which mammals have evolved specifically to specialize in eating flesh?",
+                q_hi: "कौन से स्तनधारी विशेष रूप से मांस खाने के लिए विकसित हुए हैं?",
+                options_en: ["Primates", "Carnivores", "Cetaceans", "Rodents"],
+                options_hi: ["प्राइमेट्स", "मांसाहारी (Carnivores)", "जलीय स्तनधारी", "कृंतक"],
+                correct: 1,
+                exp_en: "Carnivores (like lions, wolves, polar bears) specialize in eating flesh and have sharp teeth/claws.",
+                exp_hi: "मांसाहारी जानवर मांस खाने के लिए बने होते हैं। शेर, भेड़िया इसके उदाहरण हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "Which of these are aquatic marine mammals with paddle-shaped forelimbs and no hindlimbs?",
+                q_hi: "इनमें से कौन जलीय समुद्री स्तनधारी हैं जिनके हाथ चप्पू जैसे होते हैं और पिछले पैर नहीं होते?",
+                options_en: ["Cetaceans (Whales/Dolphins)", "Carnivores (Polar Bears)", "Artiodactyls (Hippos)", "Rodents (Beavers)"],
+                options_hi: ["सिटेशियन (व्हेल/डॉल्फिन)", "मांसाहारी", "आर्टियोडैक्टिल्स", "रोडेंट्स"],
+                correct: 0,
+                exp_en: "Cetaceans are fully adapted to water life, having flippers instead of arms and no back legs.",
+                exp_hi: "सिटेशियन (जैसे व्हेल) पानी में रहते हैं। इनके हाथ चप्पू जैसे बन गए हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "What is the name of the smallest mammal in the world, weighing only about 2 grams?",
+                q_hi: "दुनिया का सबसे छोटा स्तनधारी जीव कौन सा है, जिसका वजन केवल 2 ग्राम है?",
+                options_en: ["Field Mouse", "Pygmy Shrew", "Bumblebee Bat", "Fairyfly"],
+                options_hi: ["जंगली चूहा", "पिग्मी श्रू", "बम्बलबी चमगादड़", "फेयरीफ्लाई"],
+                correct: 2,
+                exp_en: "The Bumblebee Bat (Kitti's hog-nosed bat) is the smallest mammal, weighing roughly the same as two Skittles.",
+                exp_hi: "बम्बलबी चमगादड़ दुनिया का सबसे छोटा मैमल है, जिसका वजन सिर्फ 2 ग्राम होता है।"
+            },
+            {
+                chapter: 2,
+                q_en: "Rats, mice, and porcupines are examples of which mammal classification?",
+                q_hi: "चूहे, मूषक और साही (porcupines) किस स्तनधारी वर्गीकरण के उदाहरण हैं?",
+                options_en: ["Carnivores", "Rodents", "Primates", "Artiodactyls"],
+                options_hi: ["मांसाहारी", "रोडेंट्स (कुतरने वाले)", "प्राइमेट्स", "आर्टियोडैक्टिल्स"],
+                correct: 1,
+                exp_en: "They belong to Rodents due to their continuously growing front incisor teeth.",
+                exp_hi: "ये रोडेंट्स (कृंतक) हैं क्योंकि इनके आगे के दांत हमेशा बढ़ते रहते हैं।"
+            },
+            {
+                chapter: 2,
+                q_en: "According to the 'Do Yourself' section, which is the biggest mammal in the world?",
+                q_hi: "'Do Yourself' खंड के अनुसार, दुनिया का सबसे बड़ा स्तनधारी जीव कौन सा है?",
+                options_en: ["African Elephant", "Blue Whale", "Giraffe", "Colossal Squid"],
+                options_hi: ["अफ्रीकी हाथी", "ब्लू व्हेल", "जिराफ", "विशाल स्क्विड"],
+                correct: 1,
+                exp_en: "The Blue Whale is not only the biggest mammal but the largest animal known to have ever existed.",
+                exp_hi: "ब्लू व्हेल दुनिया का सबसे बड़ा स्तनधारी और अब तक का सबसे विशालकाय जीव है।"
+            },
+
+            // --- CHAPTER 3: ADAPTATIONS (10 MCQs) ---
+            {
+                chapter: 3,
+                q_en: "Which snake is one of the six biggest in the world and can swallow prey 4 to 5 times larger than its head?",
+                q_hi: "कौन सा सांप दुनिया के 6 सबसे बड़े सांपों में से एक है जो अपने सिर से 4-5 गुना बड़ा शिकार निगल सकता है?",
+                options_en: ["King Cobra", "Green Anaconda", "Burmese Python", "Black Mamba"],
+                options_hi: ["किंग कोबरा", "हरा एनाकोंडा", "बर्मी अजगर (Burmese Python)", "ब्लैक माम्बा"],
+                correct: 2,
+                exp_en: "The Burmese Python has hinged jaws that can separate, allowing it to stretch its mouth massively.",
+                exp_hi: "बर्मी अजगर के जबड़े अलग हो सकते हैं जिससे वह बहुत बड़ा शिकार निगल जाता है।"
+            },
+            {
+                chapter: 3,
+                q_en: "Which Arctic frog remains frozen for about 2 to 3 months each winter?",
+                q_hi: "कौन सा आर्कटिक मेंढक हर सर्दी में लगभग 2 से 3 महीने तक बर्फ की तरह जमा रहता है?",
+                options_en: ["Tree Frog", "Wood Frog", "Bullfrog", "Poison Dart Frog"],
+                options_hi: ["ट्री फ्रॉग", "वुड फ्रॉग (Wood Frog)", "बुलफ्रॉग", "जहरीला मेंढक"],
+                correct: 1,
+                exp_en: "The Wood Frog freezes solid in winter. In spring, its heartbeat and breathing naturally return.",
+                exp_hi: "वुड फ्रॉग ठंड में जम जाता है और वसंत आने पर फिर से जिंदा हो उठता है।"
+            },
+            {
+                chapter: 3,
+                q_en: "Which animal, also called 'caribou', lowers the temperature in its legs to prevent loss of body heat?",
+                q_hi: "किस जानवर को 'कैरिबू' भी कहते हैं, जो शरीर की गर्मी बचाने के लिए अपने पैरों का तापमान कम कर लेता है?",
+                options_en: ["Polar Bear", "Arctic Fox", "Reindeer", "Snow Leopard"],
+                options_hi: ["ध्रुवीय भालू", "आर्कटिक लोमड़ी", "रेनडियर (Reindeer)", "हिम तेंदुआ"],
+                correct: 2,
+                exp_en: "Reindeer (caribou) live in the cold Tundra and adapt by dropping their leg temperature to conserve core warmth.",
+                exp_hi: "रेनडियर (कैरिबू) ठंडे इलाकों में रहते हैं और अपने पैरों को ठंडा कर शरीर की गर्मी बचाते हैं।"
+            },
+            {
+                chapter: 3,
+                q_en: "Which lizard has a skin flap encircling its neck that it raises suddenly to surprise enemies?",
+                q_hi: "किस छिपकली की गर्दन के पास त्वचा की 'झालर' होती है जिसे वह दुश्मनों को डराने के लिए अचानक उठाती है?",
+                options_en: ["Komodo Dragon", "Chameleon", "Iguana", "Frilled Lizard"],
+                options_hi: ["कोमोडो ड्रैगन", "गिरगिट", "इगुआना", "फ्रिल्ड छिपकली (Frilled Lizard)"],
+                correct: 3,
+                exp_en: "The Frilled Lizard expands its neck frill to look bigger and scarier when threatened.",
+                exp_hi: "फ्रिल्ड छिपकली खतरा होने पर अपनी गर्दन की झालर खोलकर डरावनी बन जाती है।"
+            },
+            {
+                chapter: 3,
+                q_en: "Which member of the dog family changes its fur color from white/grey-blue in winter to grey-brown in summer to camouflage?",
+                q_hi: "कुत्ते के परिवार का कौन सा सदस्य छिपने के लिए सर्दियों में सफेद और गर्मियों में भूरा हो जाता है?",
+                options_en: ["Timber Wolf", "Arctic Fox", "Red Fox", "Coyote"],
+                options_hi: ["टिम्बर वुल्फ", "आर्कटिक लोमड़ी (Arctic Fox)", "लाल लोमड़ी", "कोयोट"],
+                correct: 1,
+                exp_en: "The Arctic Fox uses seasonal camouflage. It also wraps its bushy tail around itself for warmth.",
+                exp_hi: "आर्कटिक लोमड़ी मौसम के हिसाब से अपना रंग बदलती है ताकि बर्फ या मिट्टी में छिप सके।"
+            },
+            {
+                chapter: 3,
+                q_en: "What is the actual color of a Polar Bear's skin?",
+                q_hi: "ध्रुवीय भालू (Polar Bear) की त्वचा का असली रंग क्या होता है?",
+                options_en: ["White", "Pink", "Black", "Brown"],
+                options_hi: ["सफेद", "गुलाबी", "काला (Black)", "भूरा"],
+                correct: 2,
+                exp_en: "Polar bears actually have black skin underneath their fur to help absorb heat from the sun.",
+                exp_hi: "ध्रुवीय भालू की त्वचा काली होती है ताकि वह सूरज की गर्मी को सोख सके।"
+            },
+            {
+                chapter: 3,
+                q_en: "Why does a Polar Bear's hair look white to us?",
+                q_hi: "ध्रुवीय भालू के बाल हमें सफेद क्यों दिखाई देते हैं?",
+                options_en: ["They produce white pigment", "The hair is colourless and hollow, reflecting sunlight", "They are covered in snow", "They bleach their fur"],
+                options_hi: ["उनमें सफेद रंग होता है", "बाल रंगहीन और खोखले होते हैं जो रोशनी रिफ्लेक्ट करते हैं", "उन पर बर्फ जमी होती है", "वे ब्लीच करते हैं"],
+                correct: 1,
+                exp_en: "The hair strands are actually clear and hollow. They reflect all visible light, making them appear white.",
+                exp_hi: "भालू के बाल खोखले और पारदर्शी होते हैं जो रोशनी को रिफ्लेक्ट करके सफेद दिखते हैं।"
+            },
+            {
+                chapter: 3,
+                q_en: "How long can a Burmese Python grow up to?",
+                q_hi: "एक बर्मी अजगर (Burmese Python) की लंबाई कितनी तक हो सकती है?",
+                options_en: ["1-2 metres", "4-6 metres", "10-12 metres", "15-20 metres"],
+                options_hi: ["1-2 मीटर", "4-6 मीटर", "10-12 मीटर", "15-20 मीटर"],
+                correct: 1,
+                exp_en: "Burmese pythons are massive and can reach lengths of 4 to 6 metres.",
+                exp_hi: "बर्मी अजगर बहुत विशाल होते हैं और 4 से 6 मीटर तक लंबे हो सकते हैं।"
+            },
+            {
+                chapter: 3,
+                q_en: "What happens to the Wood Frog when spring arrives after winter?",
+                q_hi: "सर्दियों के बाद वसंत (spring) आने पर वुड फ्रॉग (Wood Frog) के साथ क्या होता है?",
+                options_en: ["It lays eggs in the snow", "It sheds its outer frozen skin", "Its heartbeat and breathing return", "It turns into a tree frog"],
+                options_hi: ["यह बर्फ में अंडे देता है", "यह अपनी जमी हुई त्वचा उतार देता है", "इसकी धड़कन और सांस वापस आ जाती है", "यह पेड़ का मेंढक बन जाता है"],
+                correct: 2,
+                exp_en: "After remaining frozen solid for months, it thaws out and its vital signs naturally resume.",
+                exp_hi: "बर्फ की तरह जमे रहने के बाद, गर्मी आते ही इसकी धड़कन फिर से चालू हो जाती है।"
+            },
+            {
+                chapter: 3,
+                q_en: "Which animal wraps its bushy tail around its face and body while sleeping to conserve heat?",
+                q_hi: "कौन सा जानवर सोते समय अपनी झाड़ीदार पूंछ को चेहरे और शरीर पर लपेट लेता है ताकि गर्मी बनी रहे?",
+                options_en: ["Reindeer", "Arctic Fox", "Polar Bear", "Wood Frog"],
+                options_hi: ["रेनडियर", "आर्कटिक लोमड़ी (Arctic Fox)", "ध्रुवीय भालू", "वुड फ्रॉग"],
+                correct: 1,
+                exp_en: "The Arctic Fox's thick tail acts like a warm, built-in blanket during harsh winters.",
+                exp_hi: "आर्कटिक लोमड़ी अपनी पूंछ का इस्तेमाल कंबल की तरह करती है।"
+            },
+
+            // --- CHAPTER 4: MATCH THE FOLLOWING (Converted to MCQ format for secure 1-click lock) ---
+            {
+                chapter: 4,
+                q_en: "Match the correct description for: SILVER FISH",
+                q_hi: "सिल्वर फिश (Silver fish) के लिए सही विवरण चुनें:",
+                options_en: [
+                    "The female mosquito that causes malaria", 
+                    "An insect found in old books", 
+                    "A nocturnal insect that rubs its legs", 
+                    "It can live for many months without feeding"
+                ],
+                options_hi: [
+                    "मलेरिया फैलाने वाली मादा मच्छर", 
+                    "पुरानी किताबों में पाया जाने वाला कीड़ा", 
+                    "रात में पैर रगड़कर आवाज करने वाला कीड़ा", 
+                    "बिना खाए महीनों तक जिंदा रहने वाला जीव"
+                ],
+                correct: 1,
+                exp_en: "Despite its name, a silver fish is a small, wingless insect that feeds on paper in old books.",
+                exp_hi: "सिल्वर फिश कोई मछली नहीं है, बल्कि पुरानी किताबों और कागजों को खाने वाला एक कीड़ा है।"
+            },
+            {
+                chapter: 4,
+                q_en: "Match the correct description for: SAND FISH",
+                q_hi: "सैंड फिश (Sand fish) के लिए सही विवरण चुनें:",
+                options_en: [
+                    "Beaked Salmons are commonly called this", 
+                    "It lives for months without feeding", 
+                    "A frog-like fish with legs", 
+                    "An insect found in books"
+                ],
+                options_hi: [
+                    "बीक्ड सैल्मन को आमतौर पर यह कहा जाता है", 
+                    "बिना खाए महीनों तक जिंदा रहता है", 
+                    "पैरों वाली मेंढक जैसी मछली", 
+                    "किताबों का कीड़ा"
+                ],
+                correct: 0,
+                exp_en: "Beaked Salmons are commonly referred to as Sand Fish.",
+                exp_hi: "समुद्री विज्ञान में बीक्ड सैल्मन को सैंड फिश कहा जाता है।"
+            },
+            {
+                chapter: 4,
+                q_en: "Match the correct description for: CRICKET",
+                q_hi: "क्रिकेट / झींगुर (Cricket) के लिए सही विवरण चुनें:",
+                options_en: [
+                    "A female mosquito transmitting parasites", 
+                    "A nocturnal insect that makes sound by rubbing its legs", 
+                    "An insect that changes color in winter", 
+                    "A fish that jumps out of the water"
+                ],
+                options_hi: [
+                    "परजीवी फैलाने वाली मच्छर", 
+                    "रात का कीड़ा जो पैर रगड़कर आवाज करता है", 
+                    "सर्दियों में रंग बदलने वाला कीड़ा", 
+                    "पानी से बाहर कूदने वाली मछली"
+                ],
+                correct: 1,
+                exp_en: "Crickets are famous for the chirping sound they make at night by rubbing parts of their legs.",
+                exp_hi: "झींगुर रात में निकलने वाला कीड़ा है जो अपने पैरों को रगड़कर झीं-झीं की आवाज करता है।"
+            },
+            {
+                chapter: 4,
+                q_en: "Match the correct description for: BED BUGS",
+                q_hi: "खटमल (Bed bugs) के लिए सही विवरण चुनें:",
+                options_en: [
+                    "It can live for many months without feeding", 
+                    "A nocturnal insect that makes sound", 
+                    "Found only in the Arctic circle", 
+                    "Transmits the malaria parasite"
+                ],
+                options_hi: [
+                    "यह बिना खाए कई महीनों तक जीवित रह सकता है", 
+                    "रात में आवाज करने वाला कीड़ा", 
+                    "केवल आर्कटिक में पाया जाता है", 
+                    "मलेरिया परजीवी फैलाता है"
+                ],
+                correct: 0,
+                exp_en: "Bed bugs feed on blood but are incredibly resilient, surviving for months without a meal.",
+                exp_hi: "खटमल खून पीते हैं, लेकिन भोजन न मिलने पर भी वे कई महीनों तक जिंदा रह सकते हैं।"
+            },
+            {
+                chapter: 4,
+                q_en: "Match the correct description for: ANOPHELES",
+                q_hi: "एनोफिलीज (Anopheles) के लिए सही विवरण चुनें:",
+                options_en: [
+                    "An insect found in old books", 
+                    "A nocturnal chirping insect", 
+                    "The female mosquito that transmits the parasite that causes malaria", 
+                    "A fish that looks like a frog"
+                ],
+                options_hi: [
+                    "पुरानी किताबों का कीड़ा", 
+                    "रात में चहकने वाला कीड़ा", 
+                    "मादा मच्छर जो मलेरिया फैलाने वाले परजीवी को फैलाती है", 
+                    "मेंढक जैसी दिखने वाली मछली"
+                ],
+                correct: 2,
+                exp_en: "The female Anopheles mosquito is the primary vector that transmits the malaria parasite to humans.",
+                exp_hi: "मादा एनोफिलीज मच्छर ही इंसानों में मलेरिया का परजीवी (Parasite) फैलाती है।"
+            }
+        ];
+
+        // Ensure questions are exactly 25
+        if(quizData.length !== 25) console.error("Error: Questions count is not 25!");
+
+        // --- APP STATE ---
+        let currentIdx = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let xp = 0;
+        let startTime;
+        let warnings = 0;
+        
+        // answersState maps question index to the selected option index.
+        let answersState = {}; 
+        let reviewMarked = new Set();
+        
+        let student = {};
+
+        // --- AUDIO ENGINE ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration, vol=0.1) {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        const soundSuccess = () => { playTone(600, 'triangle', 0.1); setTimeout(()=>playTone(800, 'triangle', 0.2), 100); }
+        const soundWrong = () => { playTone(200, 'sawtooth', 0.3); setTimeout(()=>playTone(150, 'sawtooth', 0.4), 200); }
+        const soundClick = () => playTone(1000, 'sine', 0.05);
+        const soundVictory = () => { 
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                setTimeout(() => playTone(freq, 'square', 0.3, 0.2), i * 150);
+            });
+        }
+
+        // --- AI VOICE SYSTEM ---
+        let synth = window.speechSynthesis;
+        let aiVoice = null;
+        
+        function initVoices() {
+            let voices = synth.getVoices();
+            aiVoice = voices.find(v => v.lang.includes('hi-IN') || v.lang.includes('en-IN')) || voices[0];
+        }
+        if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = initVoices;
+
+        function speakText(text) {
+            synth.cancel();
+            if (!aiVoice) initVoices();
+            let utterance = new SpeechSynthesisUtterance(text);
+            if(aiVoice) utterance.voice = aiVoice;
+            utterance.rate = parseFloat(document.getElementById('ai-speed').value) || 1.0;
+            synth.speak(utterance);
+        }
+
+        function aiSpeakQuestion() {
+            const q = quizData[currentIdx];
+            speakText(`Question ${currentIdx + 1}. ${q.q_en}. और हिंदी में: ${q.q_hi}`);
+        }
+        
+        function aiSpeakExplanation() {
+            const q = quizData[currentIdx];
+            speakText(`Explanation. ${q.exp_en}. और आसान भाषा में कहें तो: ${q.exp_hi}`);
+        }
+
+        // --- ANTI-CHEAT SYSTEM ---
+        function handleVisibilityChange() {
+            if (document.hidden && document.getElementById('screen-quiz').classList.contains('hidden') === false) {
+                warnings++;
+                if(warnings > 3) {
+                    alert("Anti-Cheat System: Too many violations. Test auto-submitted.");
+                    forceSubmit();
+                } else {
+                    document.getElementById('warning-count').innerText = 3 - warnings;
+                    document.getElementById('anti-cheat-overlay').classList.remove('hidden');
+                }
+            }
+        }
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
+        function resumeFromWarning() {
+            document.getElementById('anti-cheat-overlay').classList.add('hidden');
+        }
+
+        // --- INITIALIZATION ---
+        document.getElementById('form-register').addEventListener('submit', (e) => {
+            e.preventDefault();
+            soundClick();
+            
+            student = {
+                name: document.getElementById('reg-name').value.trim(),
+                cls: document.getElementById('reg-class').value.trim(),
+                sec: document.getElementById('reg-section').value.trim(),
+                roll: document.getElementById('reg-roll').value.trim(),
+                school: document.getElementById('reg-school').value.trim(),
+            };
+
+            document.getElementById('side-name').innerText = student.name;
+
+            // Attempt Fullscreen
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(err => console.log(err));
+            }
+
+            document.getElementById('screen-register').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('live-stats').classList.remove('hidden');
+            
+            startTime = Date.now();
+            
+            buildPalette();
+            loadQuestion(0);
+        });
+
+        // --- QUIZ LOGIC ---
+        function buildPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            for(let i=0; i<25; i++) {
+                const btn = document.createElement('button');
+                btn.className = `w-full aspect-square rounded flex items-center justify-center text-xs font-bold transition-all border border-white/10 ${getPaletteColor(i)}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => { soundClick(); loadQuestion(i); };
+                btn.id = `pal-${i}`;
+                grid.appendChild(btn);
+            }
+            updatePaletteStats();
+        }
+
+        function getPaletteColor(idx) {
+            if(answersState[idx] !== undefined) {
+                return answersState[idx] === quizData[idx].correct ? 'bg-[#00FF80] text-black shadow-[0_0_10px_#00FF80]' : 'bg-[#FF3232] text-white shadow-[0_0_10px_#FF3232]';
+            }
+            if(reviewMarked.has(idx)) return 'bg-royalGold text-black shadow-[0_0_10px_#FFD700]';
+            if(idx === currentIdx) return 'bg-[#00F0FF]/30 border-[#00F0FF] text-white';
+            return 'bg-white/5 text-gray-400 hover:bg-white/10';
+        }
+
+        function updatePaletteStats() {
+            const answered = Object.keys(answersState).length;
+            document.getElementById('palette-count').innerText = `${answered}/25 Locked`;
+            document.getElementById('progress-text').innerText = `${currentIdx + 1} / 25`;
+            document.getElementById('progress-fill').style.width = `${((currentIdx + 1)/25)*100}%`;
+        }
+
+        function markReview() {
+            soundClick();
+            if(reviewMarked.has(currentIdx)) reviewMarked.delete(currentIdx);
+            else reviewMarked.add(currentIdx);
+            
+            const btn = document.getElementById(`pal-${currentIdx}`);
+            btn.className = `w-full aspect-square rounded flex items-center justify-center text-xs font-bold transition-all border border-white/10 ${getPaletteColor(currentIdx)}`;
+        }
+
+        function loadQuestion(idx) {
+            synth.cancel(); // Stop talking
+            const prevIdx = currentIdx;
+            currentIdx = idx;
+            
+            // Update palettes
+            if(document.getElementById(`pal-${prevIdx}`)) {
+                document.getElementById(`pal-${prevIdx}`).className = `w-full aspect-square rounded flex items-center justify-center text-xs font-bold transition-all border border-white/10 ${getPaletteColor(prevIdx)}`;
+            }
+            if(document.getElementById(`pal-${currentIdx}`)) {
+                document.getElementById(`pal-${currentIdx}`).className = `w-full aspect-square rounded flex items-center justify-center text-xs font-bold transition-all border border-white/10 ${getPaletteColor(currentIdx)}`;
+            }
+
+            const q = quizData[currentIdx];
+            
+            // Badges & Topic
+            let chapterStr = "Chapter 2: Mammals";
+            if(q.chapter === 3) chapterStr = "Chapter 3: Adaptations";
+            if(q.chapter === 4) chapterStr = "Chapter 4: Creepy Crawling";
+            document.getElementById('topic-badge').innerText = chapterStr;
+
+            document.getElementById('q-num').innerText = `Q${currentIdx + 1}`;
+            document.getElementById('q-text-en').innerText = q.q_en;
+            document.getElementById('q-text-hi').innerText = q.q_hi;
+
+            const optsGrid = document.getElementById('options-grid');
+            optsGrid.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            const isAnswered = answersState[currentIdx] !== undefined;
+            const selectedOpt = answersState[currentIdx];
+
+            q.options_en.forEach((optText, i) => {
+                const optDiv = document.createElement('div');
+                
+                let classes = "option-card rounded-xl p-4 md:p-5 flex items-center space-x-4";
+                
+                if (isAnswered) {
+                    classes += " locked";
+                    if(i === q.correct) classes += " correct-reveal"; // Always show correct
+                    if(i === selectedOpt && selectedOpt === q.correct) classes = classes.replace('correct-reveal', 'correct-select');
+                    if(i === selectedOpt && selectedOpt !== q.correct) classes += " wrong-select";
+                }
+
+                optDiv.className = classes;
+                
+                optDiv.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-display font-bold text-white shrink-0">${letters[i]}</div>
+                    <div>
+                        <p class="text-sm md:text-base font-bold text-white mb-1">${optText}</p>
+                        <p class="text-xs text-gray-400 italic">${q.options_hi[i]}</p>
+                    </div>
+                `;
+
+                if(!isAnswered) {
+                    optDiv.onclick = () => selectOption(i);
+                }
+                
+                optsGrid.appendChild(optDiv);
+            });
+
+            // Handle Next button and Feedback
+            const banner = document.getElementById('feedback-banner');
+            const nextBtn = document.getElementById('btn-next');
+            
+            if(isAnswered) {
+                showFeedbackData(selectedOpt === q.correct, q);
+                banner.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+            }
+
+            // Animation
+            const card = document.getElementById('question-card');
+            card.classList.remove('screen-active');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('screen-active');
+            
+            updatePaletteStats();
+        }
+
+        function selectOption(optIndex) {
+            if(answersState[currentIdx] !== undefined) return; // ONE CLICK LOCK
+
+            const q = quizData[currentIdx];
+            answersState[currentIdx] = optIndex;
+            
+            const isCorrect = (optIndex === q.correct);
+            
+            if(isCorrect) {
+                soundSuccess();
+                correctAnswers++;
+                xp += 50;
+                document.getElementById('header-xp').innerText = xp;
+                
+                // Visual FX
+                confetti({ particleCount: 60, spread: 50, origin: { y: 0.8 }, colors: ['#FFD700', '#00F0FF', '#FF2A85'] });
+                
+                // Gamification Badges
+                checkBadges();
+                randomReward();
+
+            } else {
+                soundWrong();
+                document.getElementById('question-card').classList.add('animate-shake');
+                setTimeout(() => document.getElementById('question-card').classList.remove('animate-shake'), 500);
+            }
+
+            // Update Accuracy
+            const answeredTotal = Object.keys(answersState).length;
+            const acc = Math.round((correctAnswers / answeredTotal) * 100);
+            document.getElementById('header-accuracy').innerText = `${acc}%`;
+
+            // Reload visual state for lock
+            loadQuestion(currentIdx);
+        }
+
+        function showFeedbackData(isCorrect, q) {
+            const iconBox = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const msg = document.getElementById('feedback-msg');
+            const banner = document.getElementById('feedback-banner');
+
+            if(isCorrect) {
+                banner.style.borderColor = '#00FF80';
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-check text-[#00FF80]"></i>';
+                title.innerText = "Excellent! Champion Move! 🏆";
+                title.className = "font-display font-bold text-lg mb-1 text-[#00FF80]";
+                msg.innerText = "You have locked in the perfect answer.";
+            } else {
+                banner.style.borderColor = '#FF3232';
+                iconBox.innerHTML = '<i class="fa-solid fa-face-frown text-[#FF3232]"></i>';
+                title.innerText = "Nice Try! Keep Learning 🚀";
+                title.className = "font-display font-bold text-lg mb-1 text-[#FF3232]";
+                msg.innerHTML = `Your selection was incorrect. The correct option is <b>${String.fromCharCode(65 + q.correct)}</b>.`;
+            }
+
+            document.getElementById('expl-en').innerText = q.exp_en;
+            document.getElementById('expl-hi').innerText = q.exp_hi;
+        }
+
+        function nextQuestion() {
+            soundClick();
+            if(currentIdx < 24) {
+                loadQuestion(currentIdx + 1);
+            } else {
+                confirmSubmit();
+            }
+        }
+
+        // --- GAMIFICATION ---
+        function checkBadges() {
+            let ch2 = 0, ch3 = 0, ch4 = 0;
+            for(let i in answersState) {
+                const q = quizData[i];
+                if(answersState[i] === q.correct) {
+                    if(q.chapter === 2) ch2++;
+                    if(q.chapter === 3) ch3++;
+                    if(q.chapter === 4) ch4++;
+                }
+            }
+            if(ch2 >= 5) document.getElementById('badge-ch2').classList.replace('opacity-30', 'opacity-100');
+            if(ch3 >= 5) document.getElementById('badge-ch3').classList.replace('opacity-30', 'opacity-100');
+            if(ch4 >= 3) document.getElementById('badge-ch4').classList.replace('opacity-30', 'opacity-100');
+
+            let lvl = Math.floor(xp / 200) + 1;
+            document.getElementById('side-level').innerText = `Level ${lvl}`;
+        }
+
+        function randomReward() {
+            if(Math.random() > 0.85) {
+                const msgs = ["🌟 Superstar Reward: +50 Bonus XP!", "🎁 Mystery Gift: You unlocked a virtual sticker!", "🚀 Speed Bonus: Flawless reflex!"];
+                document.getElementById('dialog-title').innerText = "Surprise Unlock!";
+                document.getElementById('dialog-msg').innerText = msgs[Math.floor(Math.random()*msgs.length)];
+                document.getElementById('custom-dialog').classList.remove('hidden');
+                xp += 50;
+                document.getElementById('header-xp').innerText = xp;
+            }
+        }
+        function closeDialog() { soundClick(); document.getElementById('custom-dialog').classList.add('hidden'); }
+
+
+        // --- SUBMISSION & RESULTS ---
+        function confirmSubmit() {
+            const answered = Object.keys(answersState).length;
+            if(answered < 25) {
+                if(!confirm(`You have only locked ${answered}/25 questions. Remaining will be marked 0. Are you sure you want to submit?`)) return;
+            }
+            forceSubmit();
+        }
+
+        function forceSubmit() {
+            soundVictory();
+            document.removeEventListener("visibilitychange", handleVisibilityChange);
+            
+            // Calculate final
+            score = correctAnswers * 4; // 25 qs * 4 = 100
+            const percentage = score; 
+            
+            let grade = 'F';
+            if(percentage >= 90) grade = 'A+';
+            else if(percentage >= 80) grade = 'A';
+            else if(percentage >= 70) grade = 'B';
+            else if(percentage >= 50) grade = 'C';
+            else if(percentage >= 35) grade = 'D';
+
+            const timeTaken = Math.floor((Date.now() - startTime) / 1000);
+            const mins = Math.floor(timeTaken / 60);
+            const secs = timeTaken % 60;
+            const timeStr = `${mins}m ${secs}s`;
+
+            // Display Results
+            document.getElementById('res-score').innerText = `${score} / 100`;
+            document.getElementById('res-acc').innerText = `${Math.round((correctAnswers/25)*100)}%`;
+            document.getElementById('res-grade').innerText = grade;
+            document.getElementById('res-time').innerText = timeStr;
+
+            // Log Data
+            document.getElementById('log-name').innerText = student.name;
+            document.getElementById('log-class').innerText = `${student.cls} - ${student.sec}`;
+            document.getElementById('log-roll').innerText = student.roll;
+            document.getElementById('log-correct').innerText = correctAnswers;
+            document.getElementById('log-wrong').innerText = 25 - correctAnswers;
+
+            // AI Report Generate
+            generateAIReport(score, grade);
+
+            // Certificate Prep
+            document.getElementById('cert-name').innerText = student.name.toUpperCase();
+            document.getElementById('cert-score').innerText = `${score}/100`;
+            document.getElementById('cert-grade').innerText = grade;
+            const today = new Date();
+            document.getElementById('cert-date').innerText = today.toLocaleDateString();
+            document.getElementById('cert-id').innerText = `ID: KC-${Date.now().toString().slice(-6)}`;
+
+            // Switch Screen
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('live-stats').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            // Save to local DB (simulating Google Sheets)
+            saveResultToLocal(score, percentage, grade, timeStr);
+
+            // Massive Celebration
+            triggerGrandFinale();
+            
+            // Exit Fullscreen safely
+            if (document.exitFullscreen) {
+                document.exitFullscreen().catch(err => console.log(err));
+            }
+        }
+
+        function generateAIReport(score, grade) {
+            const rpt = document.getElementById('ai-report-content');
+            let strengths = "", weaknesses = "", suggestion = "", motivation = "";
+
+            if(grade === 'A+' || grade === 'A') {
+                strengths = "Exceptional mastery of Mammal classifications and complex adaptation mechanisms.";
+                weaknesses = "Minor slip-ups in highly specific taxonomy details.";
+                suggestion = "You are ready for advanced level biology quizzes! Maintain this momentum.";
+                motivation = "Brilliant execution, Champion! You have the mind of a true scientist.";
+            } else if(grade === 'B' || grade === 'C') {
+                strengths = "Good foundational knowledge of animal groups like Carnivores and Primates.";
+                weaknesses = "Needs improvement in distinguishing between odd-toed and even-toed ungulates (Perissodactyls vs Artiodactyls).";
+                suggestion = "Review Chapter 2 deeply. Focus on the number of toes for different animal classes.";
+                motivation = "Great effort! A little more revision and you will hit the top tier.";
+            } else {
+                strengths = "Basic familiarity with general animal traits.";
+                weaknesses = "Significant gaps in understanding specific adaptations (Chapter 3) and insect characteristics (Chapter 4).";
+                suggestion = "Re-read the Hinglish explanations for all chapters. Create short flashcards for Chapter 4 Match the Following.";
+                motivation = "Every champion starts somewhere! Keep learning, you will definitely improve.";
+            }
+
+            rpt.innerHTML = `
+                <div class="bg-white/5 border border-[#00FF80]/30 rounded-lg p-3">
+                    <h5 class="text-[#00FF80] text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-arrow-trend-up"></i> Strengths</h5>
+                    <p class="text-sm text-gray-300">${strengths}</p>
+                </div>
+                <div class="bg-white/5 border border-[#FF3232]/30 rounded-lg p-3 mt-3">
+                    <h5 class="text-[#FF3232] text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-arrow-trend-down"></i> Areas to Improve</h5>
+                    <p class="text-sm text-gray-300">${weaknesses}</p>
+                </div>
+                <div class="bg-white/5 border border-[#00F0FF]/30 rounded-lg p-3 mt-3">
+                    <h5 class="text-[#00F0FF] text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-lightbulb"></i> Study Suggestion</h5>
+                    <p class="text-sm text-gray-300">${suggestion}</p>
+                </div>
+                <div class="mt-4 text-center">
+                    <p class="text-auroraPink font-display font-bold italic">"${motivation}"</p>
+                </div>
+            `;
+        }
+
+        function triggerGrandFinale() {
+            const duration = 5000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 8, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#FFD700', '#FF2A85'] });
+                confetti({ particleCount: 8, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#00F0FF', '#8A2BE2'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        function printCertificate() {
+            soundClick();
+            // We use browser print feature which is highly optimized for this.
+            // Hide everything else temporarily for pure certificate print.
+            const certHtml = document.getElementById('certificate-frame').outerHTML;
+            const originalBody = document.body.innerHTML;
+            
+            document.body.innerHTML = `
+                <div style="display:flex; justify-content:center; align-items:center; min-height:100vh; background:white; padding:20px;">
+                    ${certHtml}
+                </div>
+            `;
+            window.print();
+            
+            // Restore
+            setTimeout(() => {
+                location.reload(); // Simplest way to restore state cleanly after print
+            }, 500);
+        }
+
+        // Database Simulation
+        function saveResultToLocal(score, percent, grade, time) {
+            const record = {
+                ...student, score, percent: `${percent}%`, grade, time,
+                timestamp: new Date().toLocaleString()
+            };
+            let db = JSON.parse(localStorage.getItem('kishan_classes_db') || '[]');
+            db.push(record);
+            localStorage.setItem('kishan_classes_db', JSON.stringify(db));
+            console.log("Successfully saved to Teacher DB (Local Storage).");
+        }
+
+    </script>
+</body>
+</html>
+
+
+```
